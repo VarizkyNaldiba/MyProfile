@@ -25,6 +25,7 @@ dist-ssr
 
 .vercel
 .astro
+target/
 Portofolio-20261118T013239Z-1-001/
 *.aux
 *.out

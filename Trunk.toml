@@ -1,0 +1,12 @@
+[build]
+target = "index.html"
+dist = "dist"
+public_url = "/"
+
+[watch]
+watch = ["src", "public", "index.html", "Cargo.toml"]
+ignore = ["dist", "target", "node_modules", ".git", ".astro", "scratch", "Portofolio-20261118T013239Z-1-001"]
+
+[serve]
+port = 4321
+open = false

@@ -1,35 +1,91 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="electric-glitch">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Portfolio of Varizky Naldiba Rimra — Informatics Engineer from Politeknik Negeri Malang specializing in Applied Machine Learning, IoT Telemetry, Computer Vision, and Data Systems." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content="Rust + Leptos (WASM)" />
+
+    <title>Varizky Naldiba Rimra — Applied Machine Learning &amp; IoT Systems Engineer</title>
+    <meta name="description" content="Informatics Engineer from State Polytechnic of Malang. Specializing in applied machine learning, computer vision, IoT telemetry firmware, and geospatial analytics." />
     <meta name="author" content="Varizky Naldiba Rimra" />
-    <meta name="keywords" content="Varizky Naldiba Rimra, Machine Learning Engineer, IoT Systems Engineer, Computer Vision, Data Science, Data Analyst, Politeknik Negeri Malang, ESP32, TensorFlow" />
-    
-    <!-- Open Graph / Facebook -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#cce6f6" />
+    <link rel="canonical" href="https://myprofile-nine-sigma.vercel.app/" />
+
+    <!-- Performance: Preload Critical Image -->
+    <link rel="preload" as="image" href="/assets/image/saya.jpg?v=2" fetchpriority="high" />
+
+    <!-- Open Graph / Meta -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Varizky Naldiba Rimra | Applied Machine Learning & IoT Systems Engineer" />
-    <meta property="og:description" content="Applied Machine Learning, IoT telemetry systems, geospatial analytics, and full-stack software applications." />
-    <meta property="og:image" content="/assets/image/saya.jpg" />
+    <meta property="og:title" content="Varizky Naldiba Rimra — Applied Machine Learning &amp; IoT Systems Engineer" />
+    <meta property="og:description" content="Informatics Engineer from State Polytechnic of Malang. Specializing in applied machine learning, computer vision, IoT telemetry firmware, and geospatial analytics." />
+    <meta property="og:url" content="https://myprofile-nine-sigma.vercel.app/" />
+    <meta property="og:image" content="https://myprofile-nine-sigma.vercel.app/assets/image/saya.jpg?v=2" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Varizky Naldiba Rimra Portfolio" />
 
-    <!-- Twitter Cards -->
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Varizky Naldiba Rimra | Applied Machine Learning & IoT Systems Engineer" />
-    <meta name="twitter:description" content="Applied Machine Learning, IoT telemetry systems, geospatial analytics, and full-stack software applications." />
-    <meta name="twitter:image" content="/assets/image/saya.jpg" />
+    <meta name="twitter:title" content="Varizky Naldiba Rimra — Applied Machine Learning &amp; IoT Systems Engineer" />
+    <meta name="twitter:description" content="Informatics Engineer from State Polytechnic of Malang. Specializing in applied machine learning, computer vision, IoT telemetry firmware, and geospatial analytics." />
+    <meta name="twitter:image" content="https://myprofile-nine-sigma.vercel.app/assets/image/saya.jpg?v=2" />
 
-    <title>Varizky Naldiba Rimra | Applied Machine Learning & IoT Systems Engineer</title>
-    
-    <!-- Google Fonts: Inter & Outfit -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Structured Data (JSON-LD) for SEO & Agentic Browsing -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Varizky Naldiba Rimra",
+        "jobTitle": "Applied Machine Learning & IoT Systems Engineer",
+        "url": "https://myprofile-nine-sigma.vercel.app/",
+        "image": "https://myprofile-nine-sigma.vercel.app/assets/image/saya.jpg?v=2",
+        "sameAs": [
+          "https://github.com/VarizkyNaldiba",
+          "https://www.linkedin.com/in/varizkynaldiba/",
+          "https://www.instagram.com/v.naldiba/",
+          "https://www.tiktok.com/@oryzasatirva"
+        ],
+        "alumniOf": {
+          "@type": "EducationalOrganization",
+          "name": "Politeknik Negeri Malang"
+        },
+        "knowsAbout": [
+          "Applied Machine Learning",
+          "Computer Vision",
+          "Internet of Things",
+          "Embedded Firmware",
+          "Geospatial Information Systems",
+          "Full-Stack Web Development"
+        ]
+      }
+    </script>
+
+    <!-- Typography: Non-render-blocking font loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    </noscript>
+
+    <!-- Trunk Assets -->
+    <link data-trunk rel="css" href="src/styles/portfolio.css" />
+    <link data-trunk rel="copy-dir" href="public/assets" data-target-path="assets" />
+    <link data-trunk rel="copy-dir" href="public/js" data-target-path="js" />
+    <link data-trunk rel="copy-dir" href="public/.well-known" data-target-path=".well-known" />
+    <link data-trunk rel="copy-file" href="public/CV - Varizky Naldiba Rimra.pdf" />
+    <link data-trunk rel="copy-file" href="public/resume.pdf" />
+    <link data-trunk rel="copy-file" href="public/favicon.svg" />
+    <link data-trunk rel="copy-file" href="public/icons.svg" />
+    <link data-trunk rel="copy-file" href="public/llms.txt" />
+    <link data-trunk rel="copy-file" href="public/portfolio-qr.png" />
+    <link data-trunk rel="copy-file" href="public/robots.txt" />
+    <link data-trunk rel="copy-file" href="public/sitemap.xml" />
+    <link data-trunk rel="rust" data-wasm-opt="z" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script src="/js/space-bridge.js" defer></script>
   </body>
 </html>

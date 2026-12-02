@@ -1,0 +1,11 @@
+pub mod about_education;
+pub mod app;
+pub mod contact_section;
+pub mod creative_media;
+pub mod footer;
+pub mod hero;
+pub mod icons;
+pub mod methodology_impact;
+pub mod navbar;
+pub mod project_carousel;
+pub mod skills_stack;
