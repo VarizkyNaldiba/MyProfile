@@ -130,9 +130,11 @@ pub const PROJECTS_DATA: &[Project] = &[
         categories: &["Web Dev", "Data Science", "Data Analyst"],
         links: &[
             ProjectLink { link_type: "web", label: "Live Production WebGIS", url: "https://simojang.let.polinema.ac.id/" },
+            ProjectLink { link_type: "doc", label: "Official Research Certificate (PDF)", url: "/assets/projects/04-simojang-brin-webgis/16.%20Varizky%20Naldiba%20Rimra_sign.pdf" },
         ],
         icon: ProjectIcon::Map,
         images: &[
+            "/assets/projects/04-simojang-brin-webgis/sertifikat-riset-brin-polinema.png",
             "/assets/projects/04-simojang-brin-webgis/simojang-live-map.png",
             "/assets/projects/04-simojang-brin-webgis/simojang-web-production.png",
             "/assets/projects/04-simojang-brin-webgis/diskusi-riset-brin.jpg",
