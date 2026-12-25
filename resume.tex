@@ -1,295 +1,294 @@
-\documentclass[letterpaper,10pt]{article}
+\documentclass[10pt,a4paper]{article}
 
-\usepackage[left=0.65in,top=0.6in,right=0.65in,bottom=0.6in]{geometry}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{hyperref}
-\usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage{xcolor}
-\usepackage{tabularx}
+\usepackage{fontspec}
+\usepackage{color}
+\usepackage[hidelinks]{hyperref}
 
-% Page setup
-\pagestyle{empty}
+% Consistent Times New Roman (Liberation Serif is the exact metric-compatible Times New Roman typeface on Linux)
+\setmainfont{Liberation Serif}
 \urlstyle{same}
-\raggedbottom
+
+% Clean A4 margins (14mm left/right, 11.5mm top/bottom) with zero external package dependencies
+\setlength{\pdfpagewidth}{210mm}
+\setlength{\pdfpageheight}{297mm}
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\setlength{\hoffset}{-1in}
+\setlength{\voffset}{-1in}
+\setlength{\oddsidemargin}{14mm}
+\setlength{\evensidemargin}{14mm}
+\setlength{\textwidth}{182mm}
+\setlength{\topmargin}{11.5mm}
+\setlength{\headheight}{0mm}
+\setlength{\headsep}{0mm}
+\setlength{\footskip}{0mm}
+\setlength{\textheight}{274mm}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
 \raggedright
+\raggedbottom
+\linespread{1.06}
 
-% Colors (High Contrast WCAG AAA Compliant)
-\definecolor{primaryDark}{RGB}{15, 23, 42}       % #0f172a - Deep Charcoal / Navy
-\definecolor{accentBlue}{RGB}{29, 78, 216}       % #1d4ed8 - Royal Blue
-\definecolor{textMuted}{RGB}{71, 85, 105}        % #475569 - Slate Body Accent
-\definecolor{ruleGray}{RGB}{203, 213, 225}       % #cbd5e1 - Divider Rule
+% Restrained classic palette (deep charcoal ink, subtle navy hyperlinks, crisp rule)
+\definecolor{ink}{rgb}{0.07, 0.07, 0.07}
+\definecolor{muted}{rgb}{0.26, 0.26, 0.26}
+\definecolor{linknavy}{rgb}{0.10, 0.22, 0.40}
+\definecolor{rulegray}{rgb}{0.22, 0.22, 0.22}
 
-% Hyperref setup
 \hypersetup{
-    colorlinks=true,
-    linkcolor=accentBlue,
-    urlcolor=accentBlue,
-    pdftitle={Varizky Naldiba Rimra - Curriculum Vitae},
-    pdfauthor={Varizky Naldiba Rimra}
+  colorlinks=true,
+  urlcolor=linknavy,
+  linkcolor=linknavy,
+  pdftitle={Varizky Naldiba Rimra - Curriculum Vitae},
+  pdfauthor={Varizky Naldiba Rimra},
+  pdfsubject={Curriculum Vitae - Applied Machine Learning and Distributed Systems Engineer}
 }
 
-% Section formatting
-\titleformat{\section}{
-  \vspace{-3pt}\raggedright\large\bfseries\color{primaryDark}
-}{}{0em}{}[\color{ruleGray}\titlerule \vspace{-2pt}]
-
-% Custom entry macros
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-1.5pt}}
-  }
+% Section header: uppercase bold Times New Roman with crisp hairline rule, never orphaned
+\newcommand{\cvsection}[1]{%
+  \vspace{6.5pt}%
+  \par\penalty-200%
+  \noindent\begin{minipage}{\textwidth}%
+    {\fontsize{10.2}{12}\selectfont\bfseries\color{ink}\MakeUppercase{#1}}\par%
+    \vspace{1.5pt}%
+    {\color{rulegray}\hrule height 0.55pt}%
+  \end{minipage}\par\nobreak\vspace{3pt}%
 }
 
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-1.5pt}\item
-    \parbox[t]{0.70\linewidth}{\textbf{#1} \\ \textit{\small #3}}%
-    \hfill%
-    \parbox[t]{0.29\linewidth}{\raggedleft \textbf{#2} \\ \textit{\small #4}}\par
-    \vspace{-2pt}
+% Compact ATS-friendly bullet list using native LaTeX list with Times New Roman bullet glyph
+\newenvironment{cvbullets}{%
+  \begin{list}{{\color{ink}\fontsize{8.5}{10}\selectfont\textbullet}}{%
+    \setlength{\leftmargin}{11pt}%
+    \setlength{\labelwidth}{7pt}%
+    \setlength{\labelsep}{4pt}%
+    \setlength{\topsep}{1.2pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{1.2pt}%
+    \setlength{\parsep}{0pt}%
+  }%
+  \fontsize{9.1}{11.1}\selectfont\color{ink}%
+}{%
+  \end{list}%
 }
 
-\newcommand{\resumeProjectHeading}[3]{
-  \vspace{-1.5pt}\item
-    \parbox[t]{0.70\linewidth}{\textbf{#1}}%
-    \hfill%
-    \parbox[t]{0.29\linewidth}{\raggedleft {\small #3}}\par
-    \vspace{1pt}
-    {\footnotesize \color{textMuted} \textit{Tech Stack: #2}}\par
-    \vspace{1.5pt}
+% Unbreakable block for experience/education entries
+\newcommand{\cventry}[5]{%
+  \noindent\begin{minipage}{\textwidth}%
+    \noindent{\fontsize{9.6}{11.5}\selectfont\bfseries\color{ink}#1}\hfill{\fontsize{9.0}{11.0}\selectfont\color{muted}#2}\par%
+    \vspace{0.5pt}%
+    \noindent{\fontsize{9.0}{11.0}\selectfont\itshape\color{muted}#3}\hfill{\fontsize{9.0}{11.0}\selectfont\itshape\color{muted}#4}\par%
+    #5%
+  \end{minipage}\par\vspace{4pt}%
 }
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.05in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1.5pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
+% Unbreakable block for project entries
+\newcommand{\cvproject}[4]{%
+  \noindent\begin{minipage}{\textwidth}%
+    \noindent{\fontsize{9.5}{11.3}\selectfont\bfseries\color{ink}#1}\hfill{\fontsize{8.7}{10.6}\selectfont\color{muted}#2}\par%
+    \vspace{0.4pt}%
+    \noindent{\fontsize{8.6}{10.4}\selectfont\itshape\color{muted}Stack: #3}\par%
+    #4%
+  \end{minipage}\par\vspace{3.2pt}%
+}
 
 \begin{document}
+\color{ink}
 
-%----------HEADER----------
+% ================= HEADER =================
 \begin{center}
-    {\Huge \bfseries \color{primaryDark} Varizky Naldiba Rimra} \\ \vspace{3pt}
-    \small \textbf{Applied Machine Learning \& IoT Systems Engineer} \\ \vspace{4pt}
-    \small Malang, East Java, Indonesia \ $|$ \ 
-    \href{mailto:varizkynr@gmail.com}{varizkynr@gmail.com} \ $|$ \ 
-    \href{https://linkedin.com/in/varizkynaldiba/}{linkedin.com/in/varizkynaldiba} \ $|$ \ 
-    \href{https://github.com/VarizkyNaldiba}{github.com/VarizkyNaldiba} \ $|$ \ 
-    \href{https://myprofile-nine-sigma.vercel.app/}{myprofile-nine-sigma.vercel.app}
+  {\fontsize{18}{21}\selectfont\bfseries Varizky Naldiba Rimra}\\[2pt]
+  {\fontsize{10}{12}\selectfont\color{muted}Applied Machine Learning \& Distributed Systems Engineer}\\[3.5pt]
+  {\fontsize{8.1}{10}\selectfont\color{ink}%
+    Malang, Indonesia \hspace{3.5pt}|\hspace{3.5pt}
+    \href{mailto:varizkynr@gmail.com}{varizkynr@gmail.com} \hspace{3.5pt}|\hspace{3.5pt}
+    \href{https://linkedin.com/in/varizkynaldiba/}{linkedin.com/in/varizkynaldiba} \hspace{3.5pt}|\hspace{3.5pt}
+    \href{https://github.com/VarizkyNaldiba}{github.com/VarizkyNaldiba} \hspace{3.5pt}|\hspace{3.5pt}
+    \href{https://varizkynaldiba.vercel.app/}{varizkynaldiba.vercel.app}%
+  }
 \end{center}
-\vspace{-6pt}
+\vspace{1pt}
 
-%-----------PROFESSIONAL SUMMARY-----------
-\section{Professional Summary}
-\begin{flushleft}
-\small
-Informatics Engineer from Politeknik Negeri Malang specializing in Applied Machine Learning, IoT Sensor Telemetry, Computer Vision pipelines, and Cloud-Connected Data Systems. Proven track record in designing resilient systems from edge hardware and sensor calibration curves (ESP32/Arduino) to deep-learning crowd density estimation models, regional educational accessibility analyses, and full-stack decision-support platforms. Zero-tolerance to telemetry data loss with non-volatile failover architectures.
-\end{flushleft}
-\vspace{-6pt}
+% ================= PROFESSIONAL SUMMARY =================
+\cvsection{Professional Summary}
+{\fontsize{9.2}{11.4}\selectfont
+Informatics Engineering undergraduate at State Polytechnic of Malang working across applied machine learning, Internet of Things (IoT) telemetry, geospatial analytics, and full-stack web development. Capable of designing end-to-end systems spanning microcontroller firmware, sensor calibration, and fault-tolerant edge data buffering through deep learning, computer vision, time-series forecasting, and generative AI workflows. Experienced in turning spatial and operational datasets into interactive WebGIS platforms, decision-support portals, and API-integrated web applications built for field and production use.\par}
 
-%-----------EDUCATION-----------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Politeknik Negeri Malang (State Polytechnic of Malang)}{Malang, East Java, Indonesia}
-      {Bachelor of Applied Science (D4) in Informatics Engineering}{2022 -- Present}
-      \resumeItemListStart
-        \resumeItem{Focus Areas: Applied Artificial Intelligence, Embedded Systems \& IoT Telemetry, Geospatial Analytics, Systems Architecture.}
-        \resumeItem{Project-Based Learning: Multi-tier compliance systems, academic achievement matching platforms, and telemetry calibration.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
+% ================= EDUCATION =================
+\cvsection{Education}
+\cventry
+  {State Polytechnic of Malang (Politeknik Negeri Malang)}
+  {Malang, East Java, Indonesia}
+  {Bachelor of Applied Science (D4) in Informatics Engineering}
+  {2022 – Present}
+  {\begin{cvbullets}
+    \item Focus areas: Applied Machine Learning, Embedded Systems and IoT Telemetry, Geospatial Analytics, and Enterprise Web Architecture.
+    \item Completed project-based engineering capstones spanning sensor calibration, multi-class computer vision, and role-based academic portals.
+  \end{cvbullets}}
 
-%-----------TECHNICAL SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0.05in, label={}]
-    \small{\item{
-     \textbf{Core Languages}{: Python, C/C++, PHP, JavaScript, SQL, HTML5, Modern CSS} \\ \vspace{1pt}
-     \textbf{Machine Learning \& AI}{: TensorFlow, Keras, OpenCV, Scikit-Learn, LSTM Networks, CNNs (MCNN/CSRNet), Support Vector Machines (SVM), GLCM \& HOG Feature Extraction, Google Gemini API, ComfyUI, Dify, Generative AI Pipelines} \\ \vspace{1pt}
-     \textbf{Data Science \& Geospatial}{: Pandas, NumPy, Matplotlib, GeoJSON, Folium GIS, Spatial Disparity Indexing, Levenshtein Fuzzy Matching, Statistical Regression, ETL Pipelines} \\ \vspace{1pt}
-     \textbf{Web \& Systems Architecture}{: React, Next.js, Laravel, Streamlit, Firebase Realtime Database, MySQL, RESTful APIs, Meta Marketing API, Google Ads API, Decision Support Systems (DSS), Bootstrap} \\ \vspace{1pt}
-     \textbf{IoT \& Embedded Systems}{: ESP32, Arduino, Telemetry Probes (pH, Turbidity, DS18B20 Temp, DO), Non-linear Calibration Curves, Local Flash Ring Buffer Failover} \\ \vspace{1pt}
-     \textbf{Engineering Tools \& Platforms}{: Git, GitHub, Figma, HuggingFace Spaces, Google Colab, VS Code, Linux}
-    }}
- \end{itemize}
- \vspace{-8pt}
+% ================= EXPERIENCE =================
+\cvsection{Experience}
+\cventry
+  {AI \& Full-Stack Developer Intern}
+  {July 2026 – Present}
+  {PT Naraya Telematika}
+  {Industrial Internship}
+  {\begin{cvbullets}
+    \item Built generative AI animation production pipelines by integrating ComfyUI node workflows with Dify orchestration.
+    \item Designed and implemented an Ads Manager web platform connected directly to the Meta Ads API and Google Ads API.
+  \end{cvbullets}}
 
-%-----------ENGINEERED PROJECTS-----------
-\section{Engineered Projects}
-  \resumeSubHeadingListStart
+\cventry
+  {IT \& WebGIS Production Developer}
+  {May 2026 – July 2026}
+  {National Research and Innovation Agency (BRIN) \& State Polytechnic of Malang}
+  {Applied Research Fellowship}
+  {\begin{cvbullets}
+    \item Developed and deployed \textbf{SIMOJANG Brantas} (\href{https://simojang.let.polinema.ac.id/}{simojang.let.polinema.ac.id}), a participatory flood early-warning WebGIS covering the Upper Brantas River Basin.
+    \item Integrated Meteorology, Climatology, and Geophysical Agency (BMKG) rainfall radar reflectivity layers and Regional Disaster Management Agency (BPBD) inundation records using Leaflet canvas rendering and pruned GeoJSON precision for smooth browser execution.
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {Aquavion -- IoT Aquaculture Telemetry Platform}
-      {Next.js, Firebase Realtime DB, ESP32, Arduino, C++}
-      {\href{https://aqua-vion.vercel.app/}{\color{accentBlue}\textbf{aqua-vion.vercel.app $\nearrow$}}}
-      \resumeItemListStart
-        \resumeItem{Architected an industrial IoT telemetry monitoring platform for freshwater catfish aquaculture, streaming real-time sensor parameters (pH, DS18B20 temperature, nephelometric turbidity) to prevent fish mortality.}
-        \resumeItem{Engineered microcontroller firmware with non-linear polynomial calibration offset curves and automated temperature compensation for continuous submerged probe stability.}
-        \resumeItem{Implemented a non-volatile circular flash ring buffer on the ESP32, guaranteeing zero telemetry data loss during agricultural network downtime by caching readings and auto-synchronizing upon reconnection.}
-      \resumeItemListEnd
+\cventry
+  {Cook \& Operations Staff}
+  {2025}
+  {Commercial Hospitality \& Operations Sector}
+  {Commercial Operations}
+  {\begin{cvbullets}
+    \item Managed high-tempo kitchen preparation, ingredient inventory flow, and presentation consistency under strict service deadlines.
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {CatfishCare -- Automated Aquaculture Care System}
-      {ESP32, C++, Closed-Loop Aeration, Relay Optocoupler, Sensors}
-      {\textbf{\color{accentBlue}Juara Harapan 2 TFS 2026}}
-      \resumeItemListStart
-        \resumeItem{Engineered an automated aquaculture ecosystem featuring closed-loop aeration and water circulation control triggered by real-time dissolved oxygen and chemical thresholds.}
-        \resumeItem{Awarded 2nd Runner Up (Juara Harapan 2) at the National Scientific Writing Competition Techno Fair and Seminar (TFS) 2026 (SK Direktur Polinema No. 27881/PL2.3/KM/2026).}
-      \resumeItemListEnd
+% ================= TECHNICAL SKILLS =================
+\cvsection{Technical Skills}
+{\fontsize{9.1}{11.3}\selectfont
+\textbf{Languages:} Python, C, C++, PHP, JavaScript, SQL, HTML5, CSS3\par\vspace{1.2pt}
+\textbf{Machine Learning \& AI:} TensorFlow, Keras, PyTorch, OpenCV, Scikit-Learn, CatBoost, XGBoost, Long Short-Term Memory (LSTM), Convolutional Neural Networks (MCNN, CSRNet), Support Vector Machines (SVM), Google Gemini API, ComfyUI, Dify\par\vspace{1.2pt}
+\textbf{Data Science \& Geospatial:} Pandas, NumPy, Matplotlib, Leaflet, Folium, GeoJSON, K-Means Clustering, Extract-Transform-Load (ETL) Pipelines, Spatial Accessibility Indexing\par\vspace{1.2pt}
+\textbf{Web \& Enterprise Systems:} React, Next.js, Laravel, Streamlit, Firebase Realtime Database, MySQL, RESTful APIs, Meta Ads API, Google Ads API, PROMETHEE Decision Support System (DSS), Bootstrap\par\vspace{1.2pt}
+\textbf{IoT, Embedded \& Tools:} ESP32, Arduino, Water Quality Probes (pH, Turbidity, DS18B20, Dissolved Oxygen), Polynomial Sensor Calibration, Circular Flash Buffering, Git, GitHub, Figma, HuggingFace Spaces, Google Colab, Linux\par}
 
-    \resumeProjectHeading
-      {Smart Aquaculture Intelligence System (SAIS)}
-      {AI Systems, Digital Twin Modeling, Autonomous IoT Network}
-      {\textbf{\color{accentBlue}PKM-GFT 2026 Tahap 2}}
-      \resumeItemListStart
-        \resumeItem{Designed a distributed AI aquaculture management blueprint and digital twin simulation framework to enhance freshwater fish productivity and national food security.}
-        \resumeItem{Selected in Polinema Internal Selection for Phase 2 Incentive Scheme (SK No. 40/WADIR.III/KM/2026).}
-      \resumeItemListEnd
+% ================= ENGINEERING PROJECTS =================
+\cvsection{Engineering Projects}
 
-    \resumeProjectHeading
-      {SIMOJANG Brantas -- Participatory Flood WebGIS}
-      {Leaflet, GeoJSON, OpenStreetMap, BMKG Radar, Spatial DB}
-      {\href{https://simojang.let.polinema.ac.id/}{\color{accentBlue}\textbf{simojang.let.polinema.ac.id $\nearrow$}}}
-      \resumeItemListStart
-        \resumeItem{Developed an active production participatory WebGIS for flood early warning and hydrological risk mapping across the Upper Brantas River Basin under research collaboration with BRIN.}
-        \resumeItem{Integrated crowdsourced citizen reports with GPS geofencing verification and optimized GeoJSON spatial rendering layers for fast browser execution.}
-      \resumeItemListEnd
+\cvproject
+  {Aquavion: IoT Aquaculture Telemetry Platform}
+  {2026}
+  {Next.js, Firebase Realtime Database, ESP32, Arduino, C++}
+  {\begin{cvbullets}
+    \item Built an end-to-end telemetry platform for freshwater catfish farming that streams pH, DS18B20 temperature, and turbidity measurements to a real-time Next.js dashboard with threshold alerts.
+    \item Calibrated submerged analog probes with polynomial offset curves and temperature compensation, paired with an ESP32 circular flash buffer that caches readings during Wi-Fi outages and auto-synchronizes on reconnection.
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {AlgaSense -- Marine Seaweed Aquaculture IoT \& ML}
-      {Python, TensorFlow, Keras, LSTM, ESP32, Water Probes}
-      {\href{https://github.com/VarizkyNaldiba/Algasense}{\color{accentBlue}\textbf{Finalis TFS 2025 $\nearrow$}}}
-      \resumeItemListStart
-        \resumeItem{Engineered subsea marine telemetry and LSTM neural network predictive harvest modeling for seaweed cultivators in Sumenep, Madura.}
-        \resumeItem{Trained recurrent neural networks on oceanic time-series (salinity, pH, temperature, dissolved oxygen) with moving-window filtering; awarded National Finalist at Techno Fair and Seminar (TFS) 2025.}
-      \resumeItemListEnd
+\cvproject
+  {CatfishCare: Automated Aquaculture Care System}
+  {2026}
+  {ESP32, C++, Relay Optocouplers, Water Quality Sensors}
+  {\begin{cvbullets}
+    \item Engineered a closed-loop aquaculture monitoring and automated water-exchange system triggered when pH, temperature, turbidity, or water-level values cross safety limits; awarded 5th Place (Consolation Prize 2) at Techno Fair and Seminar (TFS) 2026.
+    \item Isolated inductive pump relays via optocouplers with moving-window software debouncing to suppress electrical noise on analog probes.
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {Crowd Density Estimation Model}
-      {Python, PyTorch, TensorFlow, MCNN, CSRNet, OpenCV}
-      {\href{https://github.com/VarizkyNaldiba/PenyelamHandal_Hology}{\color{accentBlue}\textbf{Hology 8.0 Participant $\nearrow$}}}
-      \resumeItemListStart
-        \resumeItem{Designed a deep convolutional crowd density regression pipeline for the Hology 8.0 Data Mining competition (Official Participant, Team Penyelam Handal).}
-        \resumeItem{Constructed Multi-Column CNNs (MCNN) with parallel multi-scale receptive filter branches (3x3, 5x5, 7x7) to address perspective distortions in dense surveillance scenes.}
-      \resumeItemListEnd
+\cvproject
+  {Smart Aquaculture Intelligence System (SAIS 2045)}
+  {2026}
+  {AI Systems Architecture, Digital Twin Modeling, Edge IoT Telemetry}
+  {\begin{cvbullets}
+    \item Authored a tiered national aquaculture blueprint separating edge survival loops from cloud digital-twin simulations that model microclimate impact on catfish mortality across East Java; selected for PKM-GFT 2026 Phase 2 funding.
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {Agroclimatology Time-Series Weather Forecasting}
-      {Python, CatBoost, XGBoost, Scikit-Learn, Pandas}
-      {\textbf{\color{accentBlue}Intelecta Cup Rank 18 / 82}}
-      \resumeItemListStart
-        \resumeItem{Developed a multivariate climatic regression pipeline predicting weather anomalies, securing Rank 18 out of 82 national teams with a Kaggle score of 94.310 (Team P-1 ML).}
-        \resumeItem{Constructed multi-scale lag features, seasonal transformations, and gradient-boosted ensemble models with strict cross-validation.}
-      \resumeItemListEnd
+\cvproject
+  {AI Restaurant Advisory System}
+  {2026}
+  {Python, Google Gemini API, Streamlit, Pandas}
+  {\begin{cvbullets}
+    \item Developed a Gemini API and Streamlit advisory application for food-service operators (RM Padang) using schema-constrained prompts to compute deterministic menu margins, Boston Consulting Group (BCG) matrix categories, and restocking recommendations.
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {SLB Spatial Disparity \& Accessibility Analysis}
-      {Python, Pandas, GeoJSON, Folium, Levenshtein Fuzzy}
-      {\href{https://huggingface.co/spaces/Tim-Maju-Lancar-Datathon/Dashboard-Tim-Maju-Lancar-Datathon-Jatim-2025}{\color{accentBlue}\textbf{Datathon 2025 Space $\nearrow$}}}
-      \resumeItemListStart
-        \resumeItem{Conducted geodemographic spatial analysis across 38 East Java regencies evaluating Special Education Schools (SLB) infrastructure equity for Datathon Jatim 2025 (Official Participant, Team Tim Maju Lancar).}
-        \resumeItem{Engineered an automated ETL pipeline with Levenshtein fuzzy string matching to bind disparate registries directly to GeoJSON polygon boundaries.}
-      \resumeItemListEnd
+\cvproject
+  {School Spatial Distribution GIS}
+  {2026}
+  {Python, GeoJSON, Folium, Pandas, K-Means Clustering}
+  {\begin{cvbullets}
+    \item Mapped secondary-school spatial clustering and underserved rural districts across East Java using K-Means and distance matrices, cutting client-side browser rendering overhead by 65\% through hierarchical marker clustering and GeoJSON precision pruning.
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {AI Restaurant Advisory System}
-      {Python, Google Gemini API, Streamlit, Prompt Engineering}
-      {\href{https://varizkynaldiba-project-of-llm-based-tools-and-gem-fnb-rm-vjbmhr.streamlit.app/}{\color{accentBlue}\textbf{Live Streamlit App $\nearrow$}}}
-      \resumeItemListStart
-        \resumeItem{Developed an LLM-backed decision-support system for food service enterprises (RM Padang) synthesizing financial margins, seasonal ingredient cost swings, and menu item demand.}
-        \resumeItem{Enforced deterministic calculations through structured prompt schemas with domain context injection; integrated an automated BCG menu matrix on Streamlit.}
-      \resumeItemListEnd
+\cvproject
+  {AlgaSense: Marine Seaweed Telemetry \& Forecasting}
+  {2025}
+  {Python, TensorFlow, Keras, LSTM, ESP32, Salinity \& Dissolved Oxygen Probes}
+  {\begin{cvbullets}
+    \item Combined subsea marine sensors (salinity, pH, temperature, dissolved oxygen) with an LSTM neural network to forecast seaweed growth and harvest maturity for cultivators in Sumenep, Madura (National Finalist, LKTI TFS 2025).
+    \item Applied moving-average temporal smoothing and recurrent dropout regularization to limit overfitting on noisy tidal time series.
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {Fruit Classification Computer Vision Pipeline}
-      {Python, OpenCV, Scikit-Learn, GLCM, Wavelet 2D, HOG, SVM}
-      {\href{https://huggingface.co/spaces/Zelectra/PBL.MachineLearningAndPCVK}{\color{accentBlue}\textbf{HuggingFace Space $\nearrow$}}}
-      \resumeItemListStart
-        \resumeItem{Engineered a multi-class image recognition pipeline classifying 16 fruit varieties combining Gray-Level Co-occurrence Matrix (GLCM), Wavelet 2D, and HOG edge gradients with tuned SVMs.}
-        \resumeItem{Applied CLAHE contrast normalization for illumination-invariant inference; deployed real-time space on HuggingFace.}
-      \resumeItemListEnd
+\cvproject
+  {Agroclimatology Weather Prediction (Intelecta Cup 2025)}
+  {2025}
+  {Python, CatBoost, XGBoost, Scikit-Learn, Pandas}
+  {\begin{cvbullets}
+    \item Built a multivariate climatic regression ensemble using rolling weather statistics and harmonic sine/cosine seasonal encodings to handle variable collinearity, achieving Rank 18 of 82 teams with a 94.310 Kaggle score (Team P-1 ML).
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {SIMPRES -- Student Achievement Management System}
-      {Laravel, PHP, MySQL, PROMETHEE DSS, RBAC}
-      {\href{https://github.com/VarizkyNaldiba/Prestasi-Mahasiswa-S4}{\color{accentBlue}\textbf{GitHub Repository $\nearrow$}}}
-      \resumeItemListStart
-        \resumeItem{Developed an enterprise academic portal for the IT Department at Politeknik Negeri Malang to streamline student competition verification and mentorship tracking.}
-        \resumeItem{Integrated PROMETHEE Decision Support System algorithms for student talent-to-contest matching alongside normalized relational schemas with transactional ACID guarantees.}
-      \resumeItemListEnd
+\cvproject
+  {SLB Spatial Disparity Analysis (Jatim Datathon 2025)}
+  {2025}
+  {Python, Pandas, GeoJSON, Folium, Matplotlib, HuggingFace Spaces}
+  {\begin{cvbullets}
+    \item Analyzed Special Education School (SLB) accessibility across 38 East Java regencies and cities by building a Python ETL pipeline with Levenshtein fuzzy matching to bind municipal registries onto GeoJSON polygons, placing Rank 22 (Score: 83.85).
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {Sistem Tata Tertib Mahasiswa}
-      {Laravel, PHP, MySQL, Bootstrap, Figma UI/UX}
-      {\href{https://github.com/VarizkyNaldiba/TataTertibMhs}{\color{accentBlue}\textbf{GitHub Repository $\nearrow$}}}
-      \resumeItemListStart
-        \resumeItem{Digitized campus code-of-conduct enforcement, transparent penalty logging, and student appeals workflows for Politeknik Negeri Malang.}
-        \resumeItem{Designed standardized user-tested interfaces in Figma coupled with multi-level disciplinary audit logging.}
-      \resumeItemListEnd
+\cvproject
+  {Crowd Density Estimation (Hology 8.0 Data Mining)}
+  {2025}
+  {Python, TensorFlow, PyTorch, Multi-Column CNN (MCNN), CSRNet, OpenCV}
+  {\begin{cvbullets}
+    \item Trained MCNN density-map regressors with parallel 3×3, 5×5, and 7×7 filter branches on 1,900 dense crowd images (validated on 500 test images using Mean Absolute Error and Mean Squared Error) to handle perspective distortion and occlusion.
+  \end{cvbullets}}
 
-    \resumeProjectHeading
-      {School Spatial Distribution GIS}
-      {Python, Folium, GeoJSON, Pandas, K-Means Clustering}
-      {\href{https://github.com/VarizkyNaldiba/SchoolSpatial_on_EastJava}{\color{accentBlue}\textbf{GitHub Repository $\nearrow$}}}
-      \resumeItemListStart
-        \resumeItem{Performed geospatial analytics on secondary school density, clustering patterns, and service radii across 38 regencies/cities in East Java.}
-        \resumeItem{Utilized K-Means spatial clustering to pinpoint educational blank spots and rendered interactive choropleth maps.}
-      \resumeItemListEnd
+\cvproject
+  {Fruit Classification Computer Vision Pipeline}
+  {2025}
+  {Python, OpenCV, Scikit-Learn, GLCM, 2D Wavelet Transform, HOG, SVM}
+  {\begin{cvbullets}
+    \item Built and deployed a 16-class fruit classifier combining Contrast Limited Adaptive Histogram Equalization (CLAHE) with Gray-Level Co-occurrence Matrix (GLCM), 2D Wavelet, and Histogram of Oriented Gradients (HOG) features via an RBF-kernel SVM.
+  \end{cvbullets}}
 
-  \resumeSubHeadingListEnd
+\cvproject
+  {SIMPRES: Student Achievement Management System}
+  {2025}
+  {Laravel, PHP, MySQL, PROMETHEE II DSS, Role-Based Access Control (RBAC), Bootstrap}
+  {\begin{cvbullets}
+    \item Built a multi-role academic portal for the Information Technology Department at Polinema with normalized transactional MySQL schemas and PROMETHEE II ranking to match verified student profiles with national competitions.
+  \end{cvbullets}}
 
-%-----------HONORS & ACHIEVEMENTS-----------
-\section{Honors \& Verified Competitions}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Techno Fair and Seminar (TFS) 2026 LKTI Nasional -- Juara Harapan 2}{Malang, Indonesia}
-      {CatfishCare IoT Aquaculture Telemetry -- SK No. 27881/PL2.3/KM/2026}{2026}
-      \resumeItemListStart
-        \resumeItem{Awarded 2nd Runner Up (Harapan 2) at national scientific writing contest for resilient embedded IoT aquaculture system.}
-      \resumeItemListEnd
-    \resumeSubheading
-      {PKM POLINEMA 2026 -- Lolos Seleksi Tahap 2 Insentif}{Malang, Indonesia}
-      {Smart Aquaculture Integration System (SAIS) -- SK No. 40/WADIR.III/KM/2026}{2026}
-      \resumeItemListStart
-        \resumeItem{Selected for Phase 2 Incentive Scheme funding for agricultural IoT telemetry and failover architecture.}
-      \resumeItemListEnd
-    \resumeSubheading
-      {Intelecta Cup 2025 -- Peringkat 18 dari 82 Tim Nasional}{Indonesia}
-      {Team P-1 ML -- Agroclimatology Time-Series Weather Forecasting (Kaggle: 94.310)}{2025}
-      \resumeItemListStart
-        \resumeItem{Achieved Kaggle competition score of 94.310, securing 18th position nationwide among 82 competing university teams.}
-      \resumeItemListEnd
-    \resumeSubheading
-      {Techno Fair and Seminar (TFS) 2025 LKTI Nasional -- Finalis Nasional}{Malang, Indonesia}
-      {AlgaSense Marine Seaweed Aquaculture IoT \& LSTM -- SK No. 16002/PL2.3/KM/2025}{2025}
-      \resumeItemListStart
-        \resumeItem{Selected as national finalist for ocean telemetry and LSTM neural network predictive harvest modeling.}
-      \resumeItemListEnd
-    \resumeSubheading
-      {Hology 8.0 Data Mining Competition -- Official Participant}{Malang, Indonesia}
-      {Team Penyelam Handal -- Multi-Column CNN Crowd Density Estimation}{2025}
-      \resumeItemListStart
-        \resumeItem{Engineered multi-column convolutional density regression models for unconstrained surveillance imagery at national data mining contest.}
-      \resumeItemListEnd
-    \resumeSubheading
-      {Jatim Datathon 2025 -- Official Participant (Peserta Resmi)}{Surabaya, Indonesia}
-      {Team Tim Maju Lancar -- Spatial Disparity Analysis (Diskominfo Jawa Timur)}{2025}
-      \resumeItemListStart
-        \resumeItem{Conducted geodemographic accessibility analysis for Special Education Schools across 38 East Java regencies.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
+\cvproject
+  {Sistem Tata Tertib Mahasiswa (Campus Compliance Portal)}
+  {2024}
+  {Figma, Laravel, PHP, MySQL, Bootstrap}
+  {\begin{cvbullets}
+    \item Designed Figma UI systems and frontend compliance workflows for Polinema to digitize student conduct records, photo-backed violation logging, and formal appeal tracking.
+  \end{cvbullets}}
 
-%-----------DIGITAL MEDIA & PRODUCTION-----------
-\section{Digital Media \& Production}
-  \resumeSubHeadingListStart
-    \resumeProjectHeading
-      {Content Producer \& Video Editor}
-      {Motion Graphics, Editorial Video Pacing, Community Analytics}
-      {2022 -- Present}
-      \resumeItemListStart
-        \resumeItem{Produce short-form and long-form video game analysis, competitive mechanics guides, and motion graphics reels across TikTok (\href{https://www.tiktok.com/@oryzasatirva}{@oryzasatirva}) and Bilibili (\href{https://www.bilibili.tv/id/space/1416802109}{Space 1416802109}).}
-        \resumeItem{Analyze audience retention curves and distribution algorithms, optimizing editorial pacing and thumbnail engagement.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
+% ================= HONORS & AWARDS =================
+\cvsection{Honors \& Awards}
+\begin{cvbullets}
+  \item \textbf{5th Place (Consolation Prize 2), LKTI TFS 2026:} CatfishCare (SK No. 27881/PL2.3/KM/2026) \hfill 2026
+  \item \textbf{Phase 2 Research Grant, PKM-GFT Polinema 2026:} SAIS (SK No. 40/WADIR.III/KM/2026) \hfill 2026
+  \item \textbf{Rank 18 of 82 National Teams, Intelecta Cup 2025 Data Mining:} Team P-1 ML (Kaggle Score: 94.310) \hfill 2025
+  \item \textbf{National Finalist, LKTI TFS 2025:} AlgaSense (SK No. 16002/PL2.3/KM/2025) \hfill 2025
+  \item \textbf{Rank 22, Jatim Datathon 2025:} Team Tim Maju Lancar (Score: 83.85; Diskominfo East Java) \hfill 2025
+  \item \textbf{Selected Competitor, Hology 8.0 Data Mining:} Crowd Density Estimation, Team Penyelam Handal \hfill 2025
+\end{cvbullets}
+
+% ================= DIGITAL MEDIA =================
+\cvsection{Digital Media}
+\cventry
+  {Content Producer \& Video Editor}
+  {2022 – Present}
+  {TikTok (\href{https://www.tiktok.com/@oryzasatirva}{@oryzasatirva}) \hspace{4.5pt}|\hspace{4.5pt} Bilibili (\href{https://www.bilibili.tv/id/space/1416802109}{Space 1416802109})}
+  {Independent}
+  {\begin{cvbullets}
+    \item Produce short-form motion graphics and long-form game mechanics breakdowns, refining editorial pacing and thumbnails using viewer retention analytics.
+  \end{cvbullets}}
 
 \end{document}

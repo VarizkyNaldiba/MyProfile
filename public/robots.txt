@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://myprofile-nine-sigma.vercel.app/sitemap.xml
+Sitemap: https://varizkynaldiba.vercel.app/sitemap.xml
